@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فيلور كافيه | Velour Café — قهوة مختصة في الرباط</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#18100C',
+            roast: '#362115',
+            caramel: '#C68B59',
+            cream: '#FBF8F3',
+            oat: '#F1E8DC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-caramel selection:text-white overflow-x-hidden">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-roast/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full bg-espresso text-caramel flex items-center justify-center shadow-sm group-hover:rotate-12 transition-transform">
+          <i data-lucide="coffee" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-base sm:text-lg text-espresso block">فيلور كافيه</span>
+          <span class="text-[10px] tracking-widest uppercase text-roast/60 font-semibold block">Velour Café • Rabat</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-roast/80">
+        <a href="#hero" class="hover:text-caramel transition-colors">الرئيسية</a>
+        <a href="#highlights" class="hover:text-caramel transition-colors">تجربتنا</a>
+        <a href="#menu" class="hover:text-caramel transition-colors">المنيو</a>
+        <a href="#reviews" class="hover:text-caramel transition-colors">آراء الزبائن</a>
+        <a href="#visit" class="hover:text-caramel transition-colors">الموقع والحجز</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-1.5 bg-oat hover:bg-caramel/20 text-espresso px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-roast"></i>
+          <span class="hidden sm:inline">طلبي</span>
+          <span id="cartBadge" class="w-5 h-5 rounded-full bg-caramel text-white text-[11px] flex items-center justify-center font-extrabold">0</span>
+        </button>
+
+        <button id="openReserveModalBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 bg-espresso hover:bg-roast text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition-all shadow-sm">
+          <i data-lucide="calendar" class="w-4 h-4 text-caramel"></i>
+          <span>احجز طاولة</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="القائمة" class="md:hidden p-2 rounded-lg text-espresso hover:bg-oat">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream border-b border-roast/10 px-4 py-4 space-y-2.5 text-sm font-semibold">
+      <a href="#hero" class="block py-1 hover:text-caramel">الرئيسية</a>
+      <a href="#highlights" class="block py-1 hover:text-caramel">تجربتنا</a>
+      <a href="#menu" class="block py-1 hover:text-caramel">المنيو</a>
+      <a href="#reviews" class="block py-1 hover:text-caramel">آراء الزبائن</a>
+      <a href="#visit" class="block py-1 hover:text-caramel">الموقع والحجز</a>
+      <button id="mobileReserveBtn" type="button" class="w-full py-2.5 bg-espresso text-white rounded-xl font-bold mt-2">احجز طاولة الآن</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-24 -left-24 w-80 h-80 bg-caramel/15 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-roast/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center relative">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-oat border border-caramel/30 text-roast px-3.5 py-1.5 rounded-full text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>أكدال، الرباط • مفتوح يومياً 07:30 – 23:00</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight text-espresso">
+          قهوة مختصة محمصة بشغف، في <span class="text-caramel">قلب الرباط</span>.
+        </h1>
+
+        <p class="text-base sm:text-lg text-roast/80 leading-relaxed">
+          في فيلور كافيه نجمع بين حبوب الأرابيكا المختارة بعناية، والكرواسون الفرنسي المخبوز صباح كل يوم، في مساحة هادئة تناسب لقاءاتك أو ساعات عملك.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#menu" class="inline-flex items-center gap-2 bg-espresso hover:bg-roast text-white font-bold px-6 py-3.5 rounded-full transition-all shadow-md hover:shadow-lg text-sm sm:text-base">
+            <span>تصفح المنيو</span>
+            <i data-lucide="arrow-down-left" class="w-4 h-4 text-caramel"></i>
+          </a>
+          <button id="openQrModalBtn" type="button" class="inline-flex items-center gap-2 bg-white hover:bg-oat text-espresso border border-roast/15 font-bold px-5 py-3.5 rounded-full transition-all text-sm sm:text-base">
+            <i data-lucide="qr-code" class="w-4 h-4 text-caramel"></i>
+            <span>منيو الطاولة QR</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-6 pt-4 border-t border-roast/10 text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <div class="flex text-amber-500">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            </div>
+            <span class="font-bold text-espresso">4.9</span>
+            <span class="text-roast/60">(+320 تقييم)</span>
+          </div>
+          <div class="h-4 w-px bg-roast/20"></div>
+          <div class="flex items-center gap-1.5 text-roast/80 font-semibold">
+            <i data-lucide="wifi" class="w-4 h-4 text-caramel"></i>
+            <span>Wi-Fi مجاني وسريع</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 relative">
+        <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white relative group">
+          <img src="images/hero.jpg" alt="باريستا يحضر القهوة المختصة في فيلور كافيه" class="w-full h-auto object-cover aspect-video group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso/65 via-transparent to-transparent"></div>
+          <div class="absolute bottom-5 right-5 left-5 flex items-end justify-between text-white">
+            <div>
+              <p class="text-xs text-oat/90 font-medium">تحضير طازج كل صباح</p>
+              <p class="text-lg font-extrabold">إسبريسو • V60 • مخبوزات</p>
+            </div>
+            <span class="bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs font-bold px-3 py-1.5 rounded-full">Takeaway متاح</span>
+          </div>
+        </div>
+
+        <!-- Floating Card -->
+        <div class="hidden sm:flex animate-float absolute -top-5 -left-4 bg-white p-3.5 rounded-2xl shadow-xl border border-roast/10 items-center gap-3">
+          <img src="images/croissant.jpg" alt="كابتشينو وكرواسون" class="w-12 h-12 rounded-xl object-cover" />
+          <div>
+            <p class="text-xs font-extrabold text-espresso">فطور الصباح</p>
+            <p class="text-[11px] text-caramel font-bold">كابتشينو + كرواسون بـ 38 درهم</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section id="highlights" class="py-14 bg-white border-y border-roast/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal p-5 rounded-2xl bg-cream border border-roast/10 hover:-translate-y-1 transition-transform">
+        <div class="w-11 h-11 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center mb-3.5">
+          <i data-lucide="flame" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-base text-espresso">تحميص أسبوعي طازج</h3>
+        <p class="text-xs text-roast/75 mt-1.5 leading-relaxed">حبوب أرابيكا 100% من إثيوبيا وكولومبيا محمصة بعناية لنكهة متوازنة.</p>
+      </div>
+
+      <div class="reveal p-5 rounded-2xl bg-cream border border-roast/10 hover:-translate-y-1 transition-transform">
+        <div class="w-11 h-11 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center mb-3.5">
+          <i data-lucide="croissant" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-base text-espresso">مخبوزات بالزبدة الطبيعية</h3>
+        <p class="text-xs text-roast/75 mt-1.5 leading-relaxed">كرواسون وحلويات تخرج ساخنة من الفرن كل صباح في السابعة والنصف.</p>
+      </div>
+
+      <div class="reveal p-5 rounded-2xl bg-cream border border-roast/10 hover:-translate-y-1 transition-transform">
+        <div class="w-11 h-11 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center mb-3.5">
+          <i data-lucide="laptop" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-base text-espresso">مساحة هادئة للعمل</h3>
+        <p class="text-xs text-roast/75 mt-1.5 leading-relaxed">مقابس كهربائية بجانب كل طاولة وإنترنت ألياف بصرية فائق السرعة.</p>
+      </div>
+
+      <div class="reveal p-5 rounded-2xl bg-cream border border-roast/10 hover:-translate-y-1 transition-transform">
+        <div class="w-11 h-11 rounded-xl bg-caramel/15 text-caramel flex items-center justify-center mb-3.5">
+          <i data-lucide="clock" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-base text-espresso">طلب سريع قبل وصولك</h3>
+        <p class="text-xs text-roast/75 mt-1.5 leading-relaxed">اختر مشروبك من المنيو واستلمه جاهزاً فور مرورك بالمقهى بدون انتظار.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="py-16 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-caramel">قائمة اليوم</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-espresso mt-1">اختر مشروبك المفضل</h2>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-roast/50 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="menuSearch" type="text" placeholder="ابحث عن قهوة أو حلوى..." class="w-full pr-10 pl-4 py-2.5 rounded-full bg-white border border-roast/15 text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 mb-8 reveal">
+        <button type="button" data-cat="all" class="cat-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-espresso text-white transition-all">الكل</button>
+        <button type="button" data-cat="hot" class="cat-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-roast border border-roast/15 hover:border-caramel transition-all">القهوة الساخنة</button>
+        <button type="button" data-cat="cold" class="cat-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-roast border border-roast/15 hover:border-caramel transition-all">المشروبات الباردة</button>
+        <button type="button" data-cat="pastry" class="cat-tab px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-roast border border-roast/15 hover:border-caramel transition-all">المخبوزات والحلويات</button>
+      </div>
+
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews" class="py-16 bg-oat/70 border-y border-roast/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-wider text-caramel">تجارب حقيقية</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso mt-1">ماذا يقول زوارنا؟</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal bg-white p-6 rounded-2xl shadow-sm border border-roast/10 space-y-3">
+          <div class="flex text-amber-500">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+          </div>
+          <p class="text-sm text-roast/80 leading-relaxed">"أفضل سبانيش لاتيه في أكدال بدون مبالغة! المكان هادئ ومثالي للعمل في الصباح."</p>
+          <p class="text-xs font-extrabold text-espresso">— سلمى بناني</p>
+        </div>
+
+        <div class="reveal bg-white p-6 rounded-2xl shadow-sm border border-roast/10 space-y-3">
+          <div class="flex text-amber-500">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+          </div>
+          <p class="text-sm text-roast/80 leading-relaxed">"الكرواسون طازج ومقرمش والخدمة سريعة جداً. أحببت فكرة الطلب المسبق قبل الدوام."</p>
+          <p class="text-xs font-extrabold text-espresso">— يوسف العلمي</p>
+        </div>
+
+        <div class="reveal bg-white p-6 rounded-2xl shadow-sm border border-roast/10 space-y-3">
+          <div class="flex text-amber-500">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+          </div>
+          <p class="text-sm text-roast/80 leading-relaxed">"ديكور دافئ وأنيق، والباريستا محترف في تحضير الـ V60. مكاني المفضل في الرباط."</p>
+          <p class="text-xs font-extrabold text-espresso">— أمين التازي</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit & Location Section -->
+  <section id="visit" class="py-16 bg-espresso text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6 reveal">
+        <span class="text-xs font-bold uppercase tracking-wider text-caramel">زورونا اليوم</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold">في انتظاركم بفنجان قهوة طازج</h2>
+        <p class="text-oat/80 text-sm sm:text-base leading-relaxed">
+          نتواجد في قلب حي أكدال بالرباط، مع جلسات داخلية هادئة وتراس خارجي مشمس.
+        </p>
+
+        <div class="space-y-4 text-sm">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-caramel/20 text-caramel flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="font-bold">العنوان</p>
+              <p class="text-oat/75">شارع فرنسا، رقم 42، أكدال — الرباط</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-caramel/20 text-caramel flex items-center justify-center shrink-0">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="font-bold">ساعات العمل</p>
+              <p class="text-oat/75">كل يوم من 07:30 صباحاً حتى 11:00 مساءً</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-caramel/20 text-caramel flex items-center justify-center shrink-0">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="font-bold">الهاتف والواتساب</p>
+              <p class="text-oat/75" dir="ltr">+212 6 00 00 00 00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button id="openMapToastBtn" type="button" class="inline-flex items-center gap-2 bg-caramel hover:bg-amber-600 text-white font-bold px-5 py-3 rounded-full text-sm transition-colors">
+            <i data-lucide="navigation" class="w-4 h-4"></i>
+            <span>الاتجاهات عبر Google Maps</span>
+          </button>
+          <button id="visitReserveBtn" type="button" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-5 py-3 rounded-full text-sm transition-colors">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span>حجز طاولة</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 reveal">
+        <div class="grid grid-cols-2 gap-4">
+          <img src="images/iced-latte.jpg" alt="قهوة مثلجة وإسبريسو" class="rounded-2xl object-cover w-full h-56 sm:h-64 shadow-lg" />
+          <img src="images/croissant.jpg" alt="كرواسون وكابتشينو" class="rounded-2xl object-cover w-full h-56 sm:h-64 shadow-lg mt-6" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-oat/70 py-6 text-center text-xs">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 فيلور كافيه (Velour Café) — الرباط. جميع الحقوق محفوظة.</p>
+      <div class="flex items-center gap-4">
+        <button id="igBtn" type="button" class="hover:text-caramel transition-colors inline-flex items-center gap-1">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>@velourcafe.rabat</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-cream w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-roast/10 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-caramel"></i>
+          <h3 class="font-extrabold text-lg text-espresso">طلب الاستلام السريع</h3>
+        </div>
+        <button id="closeCartBtn" type="button" class="p-1.5 rounded-lg hover:bg-oat text-roast">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 bg-white border-t border-roast/10 space-y-4">
+        <div class="flex items-center justify-between text-base font-extrabold text-espresso">
+          <span>المجموع:</span>
+          <span id="cartTotal">0 درهم</span>
+        </div>
+        <input id="pickupNameInput" type="text" placeholder="اسمك الكريم (مثال: كريم)" class="w-full px-4 py-2.5 rounded-xl border border-roast/20 bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-caramel" />
+        <button id="checkoutCartBtn" type="button" class="w-full py-3.5 rounded-xl bg-espresso hover:bg-roast text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4 text-caramel"></i>
+          <span>تأكيد الطلب عبر واتساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Reservation Modal -->
+  <div id="reserveModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold text-espresso">حجز طاولة في فيلور كافيه</h3>
+        <button id="closeReserveBtn" type="button" class="p-1.5 rounded-lg hover:bg-oat">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="reserveForm" class="space-y-3.5">
+        <div>
+          <label for="resName" class="block text-xs font-bold text-espresso mb-1">الاسم</label>
+          <input id="resName" type="text" required placeholder="مثال: سارة المنصوري" class="w-full px-3.5 py-2.5 rounded-xl border border-roast/20 bg-cream text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="resGuests" class="block text-xs font-bold text-espresso mb-1">عدد الأشخاص</label>
+            <select id="resGuests" class="w-full px-3 py-2.5 rounded-xl border border-roast/20 bg-cream text-sm">
+              <option value="2 أشخاص">2 أشخاص</option>
+              <option value="3-4 أشخاص">3-4 أشخاص</option>
+              <option value="5+ أشخاص">5+ أشخاص</option>
+            </select>
+          </div>
+          <div>
+            <label for="resZone" class="block text-xs font-bold text-espresso mb-1">المكان</label>
+            <select id="resZone" class="w-full px-3 py-2.5 rounded-xl border border-roast/20 bg-cream text-sm">
+              <option value="داخلي هادئ">داخلي هادئ</option>
+              <option value="التراس الخارجي">التراس الخارجي</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="resTime" class="block text-xs font-bold text-espresso mb-1">الوقت المفضل</label>
+          <input id="resTime" type="text" required value="اليوم - 17:00" class="w-full px-3.5 py-2.5 rounded-xl border border-roast/20 bg-cream text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-caramel hover:bg-roast text-white font-bold text-sm transition-colors">
+          تأكيد الحجز
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl">
+      <h3 class="font-extrabold text-lg text-espresso">منيو الطاولة الذكي</h3>
+      <div class="inline-flex p-4 bg-cream rounded-2xl border border-roast/10">
+        <svg width="130" height="130" viewBox="0 0 90 90" aria-label="QR Code">
+          <rect x="0" y="0" width="26" height="26" rx="4" fill="#18100C"/>
+          <rect x="5" y="5" width="16" height="16" rx="2" fill="#FBF8F3"/>
+          <rect x="9" y="9" width="8" height="8" rx="1" fill="#C68B59"/>
+          <rect x="64" y="0" width="26" height="26" rx="4" fill="#18100C"/>
+          <rect x="69" y="5" width="16" height="16" rx="2" fill="#FBF8F3"/>
+          <rect x="73" y="9" width="8" height="8" rx="1" fill="#C68B59"/>
+          <rect x="0" y="64" width="26" height="26" rx="4" fill="#18100C"/>
+          <rect x="5" y="69" width="16" height="16" rx="2" fill="#FBF8F3"/>
+          <rect x="9" y="73" width="8" height="8" rx="1" fill="#C68B59"/>
+          <rect x="34" y="8" width="8" height="8" rx="1.5" fill="#18100C"/>
+          <rect x="46" y="8" width="10" height="8" rx="1.5" fill="#18100C"/>
+          <rect x="34" y="22" width="18" height="8" rx="1.5" fill="#18100C"/>
+          <rect x="10" y="36" width="12" height="12" rx="2" fill="#18100C"/>
+          <rect x="32" y="36" width="24" height="24" rx="4" fill="#C68B59"/>
+          <rect x="64" y="36" width="16" height="10" rx="2" fill="#18100C"/>
+          <rect x="64" y="54" width="22" height="12" rx="2" fill="#18100C"/>
+          <rect x="36" y="68" width="18" height="14" rx="2" fill="#18100C"/>
+          <rect x="64" y="72" width="18" height="12" rx="2" fill="#18100C"/>
+        </svg>
+      </div>
+      <p class="text-xs text-roast/75">يمسح الزبون هذا الكود من طاولته لفتح المنيو مباشرة على هاتفه.</p>
+      <button id="closeQrBtn" type="button" class="w-full py-2.5 rounded-xl bg-espresso text-white font-bold text-xs">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-espresso text-white px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm font-bold border border-caramel/40"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
