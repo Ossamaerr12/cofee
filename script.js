@@ -108,7 +108,7 @@ function renderMenu() {
         <div>
           <div class="flex items-start justify-between gap-2">
             <h3 class="font-extrabold text-base text-espresso">${p.name}</h3>
-            <span class="font-extrabold text-sm text-caramel shrink-0">${p.price} د.م</span>
+            <span class="font-extrabold text-sm text-caramel shrink-0">${p.price} ر.س</span>
           </div>
           <p class="text-xs text-roast/70 mt-1.5 leading-relaxed">${p.desc}</p>
         </div>
